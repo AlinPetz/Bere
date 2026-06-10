@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bere București de Cartier – Bere craft românească produsă în Corbeanca, Ilfov. Inspirată din cartierele Bucureștiului, distribuită în marile lanțuri comerciale din România." />
+  <meta name="keywords" content="bere craft, bere romaneasca, bucuresti, corbeanca, rahova, pantelimon, dristor, drumul taberei, berceni" />
+  <meta property="og:title" content="Bere București de Cartier" />
+  <meta property="og:description" content="Bere craft românească produsă cu pasiune în Corbeanca, Ilfov." />
+  <title>Bere București de Cartier – Bere Craft Românească</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --espresso:   #120800;
+      --wood:       #1E0E05;
+      --amber:      #C8751A;
+      --amber-lt:   #D4A853;
+      --burgundy:   #7A1515;
+      --burgundy-lt:#A02020;
+      --cream:      #F5ECD7;
+      --cream-dk:   #E8D5B0;
+      --text-dark:  #1A0800;
+      --text-mid:   #4A2C10;
+      --gold:       #B8922A;
+      --nav-h:      72px;
+    }
+
+    /* ─── RESET & BASE ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+    .display { font-family: 'Playfair Display', serif; }
+    .fell     { font-family: 'IM Fell English', serif; font-style: italic; }
+
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 900; }
+    h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; }
+    h3 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 700; }
+    p  { line-height: 1.75; font-weight: 300; }
+
+    /* ─── UTILITIES ──────────────────────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .text-amber    { color: var(--amber); }
+    .text-cream    { color: var(--cream); }
+    .text-burgundy { color: var(--burgundy); }
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'Lato', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+    .divider-ornament {
+      display: flex; align-items: center; gap: 14px;
+      margin: 18px 0 36px;
+    }
+    .divider-ornament span { display: block; height: 1px; flex: 1; background: var(--amber); opacity: .4; }
+    .divider-ornament i { color: var(--amber); font-size: 1.1rem; font-style: normal; }
+
+    /* ─── BUTTONS ────────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+    .btn-amber {
+      background: var(--amber);
+      color: var(--cream);
+    }
+    .btn-amber:hover { background: var(--amber-lt); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,117,26,.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 2px solid rgba(245,236,215,.55);
+    }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-2px); }
+    .btn-dark {
+      background: var(--espresso);
+      color: var(--cream);
+    }
+    .btn-dark:hover { background: var(--burgundy); }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      transition: background .3s, box-shadow .3s;
+    }
+    #nav.scrolled {
+      background: rgba(18,8,0,.96);
+      box-shadow: 0 2px 20px rgba(0,0,0,.5);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1.1;
+    }
+    .nav-logo .logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: .02em;
+    }
+    .nav-logo .logo-sub {
+      font-family: 'Lato', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .nav-links {
+      display: flex; gap: 34px; align-items: center;
+    }
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(245,236,215,.75);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-links .btn-amber { padding: 9px 22px; font-size: .75rem; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--cream);
+      transition: all .25s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: rgba(18,8,0,.98);
+      padding: 28px 24px 36px;
+      flex-direction: column; gap: 22px;
+      z-index: 999;
+      border-top: 1px solid rgba(200,117,26,.3);
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: 'Lato', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(245,236,215,.8);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-mobile a:hover { color: var(--amber); }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+
+    /* Layered background — dark gradient + wood-grain radial glow */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 55%, rgba(122,42,10,.45) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(90,20,5,.5) 0%, transparent 55%),
+        linear-gradient(155deg, #0D0400 0%, #1E0A02 40%, #2A1008 75%, #120500 100%);
+    }
+
+    /* Foam bubbles canvas */
+    #bubble-canvas {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: .55;
+    }
+
+    /* Amber grain overlay */
+    .hero-grain {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: .5;
+      mix-blend-mode: overlay;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 760px;
+      padding-top: 80px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(200,117,26,.45);
+      padding: 6px 16px;
+      margin-bottom: 30px;
+    }
+    .hero-badge span {
+      font-family: 'Lato', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--amber-lt);
+    }
+    .hero-badge .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .hero h1 {
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber-lt);
+      display: block;
+    }
+    .hero-sub {
+      color: rgba(245,236,215,.7);
+      font-size: 1.1rem;
+      max-width: 540px;
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .hero-scroll span {
+      font-family: 'Lato', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(245,236,215,.35);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: .4; transform: scaleY(1); }
+      50%      { opacity: 1;  transform: scaleY(1.15); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════════════════════ */
+    #about {
+      background: var(--cream);
+      padding: 110px 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #2C1505 0%, #3D1F08 50%, #1A0C03 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-frame::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 40% 35%, rgba(200,117,26,.22) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 75%, rgba(122,21,21,.3) 0%, transparent 50%);
+    }
+    .about-img-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+    }
+    .hops-icon {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 4px 16px rgba(200,117,26,.5));
+    }
+    .about-img-inner p {
+      color: rgba(245,236,215,.5);
+      font-size: .75rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .about-accent-box {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 160px; height: 160px;
+      border: 2px solid var(--amber);
+      opacity: .35;
+      pointer-events: none;
+    }
+    .about-year-badge {
+      position: absolute;
+      top: -18px; left: -18px;
+      width: 88px; height: 88px;
+      background: var(--burgundy);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .about-year-badge .yr { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--cream-dk); line-height: 1; }
+    .about-year-badge .since { font-family: 'Lato', sans-serif; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(245,236,215,.6); }
+
+    .about-text h2 { color: var(--text-dark); margin-bottom: 10px; }
+    .about-text p { color: var(--text-mid); margin-bottom: 18px; }
+    .about-pillars {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 18px; margin-top: 32px;
+    }
+    .pillar {
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .pillar-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: var(--espresso);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .pillar-text .pt { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; color: var(--text-dark); }
+    .pillar-text .pd { font-size: .8rem; color: var(--text-mid); margin-top: 2px; line-height: 1.5; }
+
+    /* ═══════════════════════════════════════════════════════════
+       PRODUCTS
+    ═══════════════════════════════════════════════════════════ */
+    #products {
+      background: var(--wood);
+      padding: 110px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #products::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(200,117,26,.08) 0%, transparent 60%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.013) 40px);
+    }
+    .products-header { text-align: center; margin-bottom: 64px; position: relative; z-index: 1; }
+    .products-header h2 { color: var(--cream); }
+    .products-header p { color: rgba(245,236,215,.55); max-width: 520px; margin: 0 auto; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative; z-index: 1;
+    }
+    .product-card {
+      background: rgba(245,236,215,.04);
+      border: 1px solid rgba(200,117,26,.18);
+      transition: all .3s ease;
+      cursor: default;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      border-color: rgba(200,117,26,.55);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(200,117,26,.25);
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1.2;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-bg {
+      position: absolute; inset: 0;
+    }
+    .product-bottle-icon {
+      position: relative; z-index: 1;
+      text-align: center;
+    }
+    .bottle-svg {
+      width: 60px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 6px 20px rgba(0,0,0,.6));
+    }
+    .product-name-large {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: .05em;
+      text-shadow: 0 2px 8px rgba(0,0,0,.8);
+    }
+    .product-abv-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--burgundy);
+      padding: 4px 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--cream);
+    }
+    .product-body {
+      padding: 22px 22px 26px;
+    }
+    .product-body h3 {
+      color: var(--cream);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .product-body p {
+      color: rgba(245,236,215,.55);
+      font-size: .85rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .product-style-tag {
+      display: inline-block;
+      border: 1px solid rgba(200,117,26,.4);
+      padding: 3px 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amber-lt);
+      margin-bottom: 18px;
+    }
+    .btn-learn {
+      font-family: 'Lato', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border-bottom: 1px solid rgba(200,117,26,.3);
+      padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-learn:hover { color: var(--amber-lt); border-color: var(--amber-lt); }
+
+    /* Per-product gradients */
+    .bg-rahova      { background: linear-gradient(145deg, #3B1204 0%, #7A2208 50%, #2A0D03 100%); }
+    .bg-pantelimon  { background: linear-gradient(145deg, #0A1A2E 0%, #1C3A5C 50%, #0A1422 100%); }
+    .bg-dristor     { background: linear-gradient(145deg, #1A2A0A 0%, #2E5010 50%, #111D07 100%); }
+    .bg-dt          { background: linear-gradient(145deg, #2A1A00 0%, #5C3800 50%, #1C1000 100%); }
+    .bg-berceni     { background: linear-gradient(145deg, #1A0A2A 0%, #3C1A5A 50%, #120820 100%); }
+    .bg-ceaun       { background: linear-gradient(145deg, #1A1A0A 0%, #3D3010 50%, #0D0D05 100%); }
+
+    /* ═══════════════════════════════════════════════════════════
+       PROCESS
+    ═══════════════════════════════════════════════════════════ */
+    #process {
+      background: var(--cream);
+      padding: 110px 0;
+    }
+    .process-header { text-align: center; margin-bottom: 64px; }
+    .process-header h2 { color: var(--text-dark); }
+    .process-header p { color: var(--text-mid); max-width: 520px; margin: 0 auto; }
+
+    .process-track {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .process-track::before {
+      content: '';
+      position: absolute;
+      top: 52px; left: 7%; right: 7%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--amber-lt), var(--amber), var(--amber-lt), transparent);
+      opacity: .4;
+    }
+    .process-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding: 0 8px;
+    }
+    .ps-icon-wrap {
+      width: 104px; height: 104px;
+      border: 1px solid rgba(200,117,26,.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      background: white;
+      transition: all .3s;
+    }
+    .process-step:hover .ps-icon-wrap {
+      border-color: var(--amber);
+      background: var(--espresso);
+      box-shadow: 0 8px 28px rgba(200,117,26,.25);
+    }
+    .process-step:hover .ps-icon-wrap .ps-icon { filter: brightness(1.4); }
+    .ps-icon { font-size: 2.4rem; }
+    .ps-num {
+      position: absolute;
+      top: -10px; right: -10px;
+      width: 26px; height: 26px;
+      background: var(--burgundy);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lato', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .ps-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .ps-desc {
+      font-size: .8rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       WHERE TO FIND
+    ═══════════════════════════════════════════════════════════ */
+    #where {
+      background: var(--espresso);
+      padding: 110px 0;
+      position: relative; overflow: hidden;
+    }
+    #where::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(122,21,21,.18) 0%, transparent 70%);
+    }
+    .where-header { text-align: center; margin-bottom: 64px; position: relative; z-index: 1; }
+    .where-header h2 { color: var(--cream); }
+    .where-header p { color: rgba(245,236,215,.55); max-width: 500px; margin: 0 auto; }
+
+    .where-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative; z-index: 1;
+    }
+    .where-card {
+      border: 1px solid rgba(200,117,26,.2);
+      padding: 36px 24px;
+      text-align: center;
+      transition: all .3s;
+    }
+    .where-card:hover {
+      border-color: var(--amber);
+      background: rgba(200,117,26,.06);
+      transform: translateY(-4px);
+    }
+    .wc-icon { font-size: 2.8rem; margin-bottom: 16px; }
+    .wc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .wc-desc { font-size: .82rem; color: rgba(245,236,215,.5); line-height: 1.6; }
+
+    /* ═══════════════════════════════════════════════════════════
+       PARTNER
+    ═══════════════════════════════════════════════════════════ */
+    #partner {
+      background: var(--cream);
+      padding: 110px 0;
+    }
+    .partner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .partner-left h2 { color: var(--text-dark); margin-bottom: 16px; }
+    .partner-left > p { color: var(--text-mid); margin-bottom: 40px; }
+    .partner-types { display: flex; flex-direction: column; gap: 18px; }
+    .ptype {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px;
+      border: 1px solid rgba(26,8,0,.1);
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .ptype:hover { border-color: var(--amber); box-shadow: 0 4px 20px rgba(200,117,26,.1); }
+    .ptype-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .ptype-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .ptype-desc  { font-size: .82rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* Form */
+    .partner-form {
+      background: var(--espresso);
+      padding: 44px 40px;
+    }
+    .partner-form h3 { color: var(--cream); margin-bottom: 6px; }
+    .partner-form .form-sub { color: rgba(245,236,215,.45); font-size: .82rem; margin-bottom: 28px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+    .form-field label {
+      font-family: 'Lato', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(245,236,215,.5);
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(200,117,26,.2);
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-size: .9rem;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus { border-color: var(--amber); }
+    .form-field textarea { resize: vertical; min-height: 100px; }
+    .form-field select option { background: var(--espresso); color: var(--cream); }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(245,236,215,.25); }
+    .form-submit { width: 100%; padding: 14px; }
+
+    /* Form success */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .form-success .check { font-size: 3rem; margin-bottom: 14px; }
+    .form-success h4 { color: var(--amber); font-family: 'Playfair Display', serif; margin-bottom: 8px; }
+    .form-success p { color: rgba(245,236,215,.6); font-size: .88rem; }
+
+    /* ═══════════════════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════════════════ */
+    #contact {
+      background: var(--wood);
+      padding: 110px 0;
+      position: relative; overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent, transparent 79px,
+        rgba(255,255,255,.012) 80px
+      );
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      position: relative; z-index: 1;
+    }
+    .contact-left h2 { color: var(--cream); margin-bottom: 16px; }
+    .contact-left > p { color: rgba(245,236,215,.55); margin-bottom: 40px; }
+
+    .contact-items { display: flex; flex-direction: column; gap: 22px; }
+    .ci {
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .ci-icon {
+      width: 46px; height: 46px;
+      border: 1px solid rgba(200,117,26,.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .ci-label {
+      font-family: 'Lato', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 3px;
+    }
+    .ci-value { font-family: 'Playfair Display', serif; font-size: .98rem; color: var(--cream); }
+    .ci-value a { color: var(--cream); transition: color .2s; }
+    .ci-value a:hover { color: var(--amber); }
+
+    .map-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #1A0A03 0%, #2C1508 100%);
+      border: 1px solid rgba(200,117,26,.2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px;
+      position: relative; overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(200,117,26,.08) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(200,117,26,.04) 20px),
+        repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(200,117,26,.04) 20px);
+    }
+    .map-pin { font-size: 2.6rem; position: relative; z-index: 1; }
+    .map-location { position: relative; z-index: 1; text-align: center; }
+    .map-location p { color: var(--amber); font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+    .map-location span { display: block; color: rgba(245,236,215,.4); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+    .map-open-btn {
+      position: relative; z-index: 1;
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid rgba(200,117,26,.4);
+      padding: 8px 18px;
+      transition: all .2s;
+    }
+    .map-open-btn:hover { background: var(--amber); color: var(--cream); }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════ */
+    #footer {
+      background: #0A0400;
+      padding: 72px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(200,117,26,.15);
+    }
+    .footer-brand .fb-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .footer-brand .fb-sub {
+      font-family: 'Lato', sans-serif;
+      font-size: .62rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 18px;
+    }
+    .footer-brand p {
+      color: rgba(245,236,215,.4);
+      font-size: .83rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .social-row { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(200,117,26,.3);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,236,215,.55);
+      font-size: .9rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      transition: all .2s;
+    }
+    .social-btn:hover { border-color: var(--amber); color: var(--amber); background: rgba(200,117,26,.1); }
+
+    .footer-col h4 {
+      font-family: 'Lato', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+    }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(245,236,215,.45);
+      font-size: .85rem;
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0;
+    }
+    .footer-bottom p {
+      color: rgba(245,236,215,.25);
+      font-size: .75rem;
+      line-height: 1.5;
+    }
+    .footer-bottom a { color: rgba(245,236,215,.4); transition: color .2s; }
+    .footer-bottom a:hover { color: var(--amber); }
+    .footer-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(200,117,26,.35);
+      font-size: .85rem;
+    }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .where-grid    { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid   { grid-template-columns: 1fr 1fr; }
+      .process-track { flex-wrap: wrap; }
+      .process-step  { flex: 1 0 30%; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid  { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { order: -1; max-width: 380px; margin: 0 auto; }
+      .partner-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-pillars { grid-template-columns: 1fr; }
+      .process-step { flex: 1 0 45%; }
+      .footer-grid  { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .hero-cta { flex-direction: column; }
+      .hero-cta .btn { text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .where-grid { grid-template-columns: 1fr; }
+      .process-step { flex: 1 0 100%; }
+      .process-track::before { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Navigare principală">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Bere București de Cartier – acasă">
+        <span class="logo-main">Bere București</span>
+        <span class="logo-sub">de Cartier · Craft Beer</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">Despre Noi</a></li>
+        <li><a href="#products">Produse</a></li>
+        <li><a href="#process">Proces</a></li>
+        <li><a href="#where">Unde Ne Găsești</a></li>
+        <li><a href="#partner">Parteneriat</a></li>
+        <li><a href="#contact" class="btn btn-amber">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Deschide meniu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<nav class="nav-mobile" id="nav-mobile" role="navigation" aria-label="Meniu mobil">
+  <a href="#about"    onclick="closeMenu()">Despre Noi</a>
+  <a href="#products" onclick="closeMenu()">Produse</a>
+  <a href="#process"  onclick="closeMenu()">Proces</a>
+  <a href="#where"    onclick="closeMenu()">Unde Ne Găsești</a>
+  <a href="#partner"  onclick="closeMenu()">Parteneriat</a>
+  <a href="#contact"  onclick="closeMenu()">Contact</a>
+</nav>
+
+<!-- ═══════════════════════════ HERO ══════════════════════════ -->
+<section id="hero" aria-label="Hero – Bere București de Cartier">
+  <div class="hero-bg"></div>
+  <canvas id="bubble-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>Corbeanca, Ilfov · Craft Beer Românesc</span>
+        <span class="dot"></span>
+      </div>
+
+      <h1>
+        Berea care poartă
+        <em>spiritul Bucureștiului</em>
+      </h1>
+
+      <p class="hero-sub">
+        Bere craft românească produsă în Corbeanca și distribuită în marile lanțuri comerciale din România.
+        Inspirată din cartierele, oamenii și sufletul Capitalei.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-amber">Produsele Noastre</a>
+        <a href="#contact"  class="btn btn-outline">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Descoperă</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ABOUT ═════════════════════════ -->
+<section id="about" aria-labelledby="about-heading">
+  <div style="background:var(--cream); padding: 110px 0;">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-visual reveal">
+        <div class="about-img-frame">
+          <div class="about-year-badge">
+            <span class="yr">BBC</span>
+            <span class="since">Craft</span>
+          </div>
+          <div class="about-img-inner">
+            <span class="hops-icon">🍺</span>
+            <p>Produs cu pasiune</p>
+          </div>
+        </div>
+        <div class="about-accent-box" aria-hidden="true"></div>
+      </div>
+
+      <div class="about-text">
+        <span class="section-eyebrow">Povestea Noastră</span>
+        <div class="divider-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <h2 id="about-heading">Din inima Bucureștiului,<br>cu suflet de meșter berar</h2>
+        <p style="color:var(--text-mid); margin-top:20px; margin-bottom:16px;">
+          Bere București de Cartier s-a născut din dragostea pentru bere autentică și din respectul față de cartierele care dau identitate Capitalei. Fiecare sortiment poartă numele unui cartier și spiritul comunității care trăiește acolo.
+        </p>
+        <p style="color:var(--text-mid); margin-bottom:16px;">
+          Producem în loturi mici, la berăria noastră din Corbeanca, Ilfov, folosind ingrediente selecționate și metode tradiționale de bere. Ne mândrim cu faptul că berea noastră ajunge în marile lanțuri comerciale din toată România.
+        </p>
+        <p style="color:var(--text-mid);">
+          Nu suntem o fabrică — suntem o berărie craft cu inimă, unde fiecare lot este o declarație de dragoste față de berea bună și față de București.
+        </p>
+
+        <div class="about-pillars" style="margin-top:32px;">
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar-icon">🌾</div>
+            <div class="pillar-text">
+              <p class="pt">Ingrediente Premium</p>
+              <p class="pd">Malț selectat, hamei proaspăt și apă pură de calitate.</p>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-2">
+            <div class="pillar-icon">⚗️</div>
+            <div class="pillar-text">
+              <p class="pt">Loturi Mici</p>
+              <p class="pd">Producție controlată, atenție la fiecare detaliu.</p>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-3">
+            <div class="pillar-icon">🏙️</div>
+            <div class="pillar-text">
+              <p class="pt">Spirit Bucureștean</p>
+              <p class="pd">Identitate locală autentică în fiecare sticlă.</p>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-4">
+            <div class="pillar-icon">🇷🇴</div>
+            <div class="pillar-text">
+              <p class="pt">100% Românesc</p>
+              <p class="pd">De la concepție la distribuție — Made in Romania.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PRODUCTS ══════════════════════ -->
+<section id="products" aria-labelledby="products-heading">
+  <div class="container">
+    <div class="products-header reveal">
+      <span class="section-eyebrow">Sortimentele Noastre</span>
+      <div class="divider-ornament" style="justify-content:center;" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <h2 id="products-heading" style="color:var(--cream);">Șase cartiere,<br>șase caractere</h2>
+      <p style="margin-top:14px;">Fiecare bere poartă sufletul și identitatea cartierului care a inspirat-o.</p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Rahova -->
+      <article class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          <div class="product-img-bg bg-rahova"></div>
+          <div class="product-bottle-icon">
+            <svg class="bottle-svg" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="0" width="16" height="10" rx="2" fill="rgba(200,117,26,.6)"/>
+              <path d="M18 10 Q12 25 10 45 L10 100 Q10 110 20 112 L40 112 Q50 110 50 100 L50 45 Q48 25 42 10 Z" fill="rgba(200,117,26,.25)" stroke="rgba(200,117,26,.5)" stroke-width="1.5"/>
+              <rect x="10" y="90" width="40" height="22" rx="3" fill="rgba(245,236,215,.1)"/>
+              <text x="30" y="105" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="7" font-family="serif" font-weight="bold">RAHOVA</text>
+            </svg>
+          </div>
+          <div class="product-abv-badge">5.2% alc.</div>
+        </div>
+        <div class="product-body">
+          <div class="product-style-tag">Amber Ale</div>
+          <h3>Rahova</h3>
+          <p>O bere robustă, cu caracter, la fel ca oamenii cartierului. Note de caramel și malț prăjit, cu un finish prelungit.</p>
+          <span class="btn-learn" role="button" tabindex="0">Află mai mult →</span>
+        </div>
+      </article>
+
+      <!-- Pantelimon -->
+      <article class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          <div class="product-img-bg bg-pantelimon"></div>
+          <div class="product-bottle-icon">
+            <svg class="bottle-svg" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="0" width="16" height="10" rx="2" fill="rgba(100,160,220,.6)"/>
+              <path d="M18 10 Q12 25 10 45 L10 100 Q10 110 20 112 L40 112 Q50 110 50 100 L50 45 Q48 25 42 10 Z" fill="rgba(80,130,200,.2)" stroke="rgba(100,160,220,.5)" stroke-width="1.5"/>
+              <rect x="10" y="90" width="40" height="22" rx="3" fill="rgba(245,236,215,.1)"/>
+              <text x="30" y="103" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="5.5" font-family="serif" font-weight="bold">PANTELIMON</text>
+            </svg>
+          </div>
+          <div class="product-abv-badge">4.8% alc.</div>
+        </div>
+        <div class="product-body">
+          <div class="product-style-tag">Pale Lager</div>
+          <h3>Pantelimon</h3>
+          <p>Ușoară, răcoritoare și prietenoasă — perfect pentru o zi de vară petrecută în cartier, cu vecinii.</p>
+          <span class="btn-learn" role="button" tabindex="0">Află mai mult →</span>
+        </div>
+      </article>
+
+      <!-- Dristor -->
+      <article class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          <div class="product-img-bg bg-dristor"></div>
+          <div class="product-bottle-icon">
+            <svg class="bottle-svg" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="0" width="16" height="10" rx="2" fill="rgba(80,160,60,.6)"/>
+              <path d="M18 10 Q12 25 10 45 L10 100 Q10 110 20 112 L40 112 Q50 110 50 100 L50 45 Q48 25 42 10 Z" fill="rgba(50,130,40,.2)" stroke="rgba(80,160,60,.5)" stroke-width="1.5"/>
+              <rect x="10" y="90" width="40" height="22" rx="3" fill="rgba(245,236,215,.1)"/>
+              <text x="30" y="105" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="7" font-family="serif" font-weight="bold">DRISTOR</text>
+            </svg>
+          </div>
+          <div class="product-abv-badge">5.5% alc.</div>
+        </div>
+        <div class="product-body">
+          <div class="product-style-tag">IPA</div>
+          <h3>Dristor</h3>
+          <p>Energică și curajoasă, cu note tropicale de hamei. O IPA urbană cu atitudine, la fel ca Dristorul.</p>
+          <span class="btn-learn" role="button" tabindex="0">Află mai mult →</span>
+        </div>
+      </article>
+
+      <!-- Drumul Taberei -->
+      <article class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          <div class="product-img-bg bg-dt"></div>
+          <div class="product-bottle-icon">
+            <svg class="bottle-svg" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="0" width="16" height="10" rx="2" fill="rgba(200,150,30,.6)"/>
+              <path d="M18 10 Q12 25 10 45 L10 100 Q10 110 20 112 L40 112 Q50 110 50 100 L50 45 Q48 25 42 10 Z" fill="rgba(160,110,20,.2)" stroke="rgba(200,150,30,.5)" stroke-width="1.5"/>
+              <rect x="10" y="90" width="40" height="22" rx="3" fill="rgba(245,236,215,.1)"/>
+              <text x="30" y="101" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="4.5" font-family="serif" font-weight="bold">DRUMUL</text>
+              <text x="30" y="109" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="4.5" font-family="serif" font-weight="bold">TABEREI</text>
+            </svg>
+          </div>
+          <div class="product-abv-badge">4.5% alc.</div>
+        </div>
+        <div class="product-body">
+          <div class="product-style-tag">Wheat Beer</div>
+          <h3>Drumul Taberei</h3>
+          <p>O bere de grâu blândă, cu accente de citrice și coriandru. Echilibrată și primitoare ca marele cartier de blocuri.</p>
+          <span class="btn-learn" role="button" tabindex="0">Află mai mult →</span>
+        </div>
+      </article>
+
+      <!-- Berceni -->
+      <article class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          <div class="product-img-bg bg-berceni"></div>
+          <div class="product-bottle-icon">
+            <svg class="bottle-svg" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="0" width="16" height="10" rx="2" fill="rgba(160,80,200,.6)"/>
+              <path d="M18 10 Q12 25 10 45 L10 100 Q10 110 20 112 L40 112 Q50 110 50 100 L50 45 Q48 25 42 10 Z" fill="rgba(120,50,160,.2)" stroke="rgba(160,80,200,.5)" stroke-width="1.5"/>
+              <rect x="10" y="90" width="40" height="22" rx="3" fill="rgba(245,236,215,.1)"/>
+              <text x="30" y="105" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="7" font-family="serif" font-weight="bold">BERCENI</text>
+            </svg>
+          </div>
+          <div class="product-abv-badge">6.0% alc.</div>
+        </div>
+        <div class="product-body">
+          <div class="product-style-tag">Stout</div>
+          <h3>Berceni</h3>
+          <p>Îndrăzneață, întunecată și memorabilă. Note de ciocolată neagră, cafea și torrefiat, cu corp plin.</p>
+          <span class="btn-learn" role="button" tabindex="0">Află mai mult →</span>
+        </div>
+      </article>
+
+      <!-- Ceaunu' Crăpat -->
+      <article class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          <div class="product-img-bg bg-ceaun"></div>
+          <div class="product-bottle-icon">
+            <svg class="bottle-svg" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="0" width="16" height="10" rx="2" fill="rgba(200,180,80,.6)"/>
+              <path d="M18 10 Q12 25 10 45 L10 100 Q10 110 20 112 L40 112 Q50 110 50 100 L50 45 Q48 25 42 10 Z" fill="rgba(160,140,40,.2)" stroke="rgba(200,180,80,.5)" stroke-width="1.5"/>
+              <rect x="10" y="90" width="40" height="22" rx="3" fill="rgba(245,236,215,.1)"/>
+              <text x="30" y="101" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="4" font-family="serif" font-weight="bold">CEAUNU'</text>
+              <text x="30" y="109" text-anchor="middle" fill="rgba(245,236,215,.6)" font-size="4" font-family="serif" font-weight="bold">CRĂPAT</text>
+            </svg>
+          </div>
+          <div class="product-abv-badge">5.8% alc.</div>
+        </div>
+        <div class="product-body">
+          <div class="product-style-tag">Golden Ale</div>
+          <h3>Ceaunu' Crăpat</h3>
+          <p>Rețetă de legendă urbană, cu caracter autentic. O golden ale cu personalitate, destinsă și cu umor bucureștean.</p>
+          <span class="btn-learn" role="button" tabindex="0">Află mai mult →</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PROCESS ═══════════════════════ -->
+<section id="process" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="process-header reveal">
+      <span class="section-eyebrow">Meșteșugul Nostru</span>
+      <div class="divider-ornament" style="justify-content:center;" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <h2 id="process-heading">De la boabe la sticlă</h2>
+      <p style="margin-top:14px;">Fiecare lot de bere trece printr-un proces atent controlat, care combină tradiția cu tehnologia modernă.</p>
+    </div>
+
+    <div class="process-track">
+
+      <div class="process-step reveal reveal-delay-1">
+        <div class="ps-icon-wrap">
+          <span class="ps-icon">🌾</span>
+          <span class="ps-num">1</span>
+        </div>
+        <p class="ps-label">Ingrediente</p>
+        <p class="ps-desc">Malț premium, hamei selectat și apă pură. Alegem doar ce-i mai bun pentru berea noastră.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-2">
+        <div class="ps-icon-wrap">
+          <span class="ps-icon">🔥</span>
+          <span class="ps-num">2</span>
+        </div>
+        <p class="ps-label">Brasaj</p>
+        <p class="ps-desc">Malțul se amestecă cu apă caldă, eliberând zaharurile esențiale pentru fermentare.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-3">
+        <div class="ps-icon-wrap">
+          <span class="ps-icon">🍵</span>
+          <span class="ps-num">3</span>
+        </div>
+        <p class="ps-label">Fierbere</p>
+        <p class="ps-desc">Mustul fierbe cu hamei, definind amăreala, aroma și caracterul final al berii.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-4">
+        <div class="ps-icon-wrap">
+          <span class="ps-icon">🧫</span>
+          <span class="ps-num">4</span>
+        </div>
+        <p class="ps-label">Fermentare</p>
+        <p class="ps-desc">Drojdia transformă zaharurile în alcool. Procesul durează zile, sub supraveghere constantă.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-5">
+        <div class="ps-icon-wrap">
+          <span class="ps-icon">🍺</span>
+          <span class="ps-num">5</span>
+        </div>
+        <p class="ps-label">Îmbuteliere</p>
+        <p class="ps-desc">Fiecare sticlă este umplută, capsulată și etichetată cu grijă în fabrica noastră din Corbeanca.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ WHERE ═════════════════════════ -->
+<section id="where" aria-labelledby="where-heading">
+  <div class="container">
+    <div class="where-header reveal">
+      <span class="section-eyebrow">Disponibilitate</span>
+      <div class="divider-ornament" style="justify-content:center;" aria-hidden="true">
+        <span style="background:rgba(200,117,26,.4)"></span><i>✦</i><span style="background:rgba(200,117,26,.4)"></span>
+      </div>
+      <h2 id="where-heading">Unde ne găsești</h2>
+      <p>Bere București de Cartier este disponibilă în toată țara, aproape de tine.</p>
+    </div>
+
+    <div class="where-grid">
+      <div class="where-card reveal reveal-delay-1">
+        <div class="wc-icon">🛒</div>
+        <p class="wc-title">Supermarketuri</p>
+        <p class="wc-desc">Disponibilă în marile lanțuri de retail din România. Caută-ne la raionul de bere craft.</p>
+      </div>
+      <div class="where-card reveal reveal-delay-2">
+        <div class="wc-icon">🏪</div>
+        <p class="wc-title">Magazine de Proximitate</p>
+        <p class="wc-desc">Prezentă în magazine de cartier și buticuri specializate în băuturi premium.</p>
+      </div>
+      <div class="where-card reveal reveal-delay-3">
+        <div class="wc-icon">🍽️</div>
+        <p class="wc-title">HoReCa</p>
+        <p class="wc-desc">Restaurante, pub-uri și baruri partenere din București și din țară servesc sortimentele noastre la halbă sau la sticlă.</p>
+      </div>
+      <div class="where-card reveal reveal-delay-4">
+        <div class="wc-icon">🚚</div>
+        <p class="wc-title">Distribuitori</p>
+        <p class="wc-desc">Rețea națională de distribuție care asigură aprovizionare constantă și rapidă pentru partenerii noștri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PARTNER ═══════════════════════ -->
+<section id="partner" aria-labelledby="partner-heading">
+  <div style="background:var(--cream); padding: 110px 0;">
+  <div class="container">
+    <div class="partner-grid">
+
+      <div class="partner-left">
+        <span class="section-eyebrow">Colaborare</span>
+        <div class="divider-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <h2 id="partner-heading">Devino Partener</h2>
+        <p>Căutăm parteneri cu viziune, care cred în berea craft românească și vor să ofere clienților lor ceva autentic și de calitate.</p>
+
+        <div class="partner-types">
+          <div class="ptype reveal reveal-delay-1">
+            <div class="ptype-icon">🏬</div>
+            <div>
+              <p class="ptype-title">Parteneriat Retail</p>
+              <p class="ptype-desc">Listare în magazine, supermarketuri și buticuri specializate. Suport pentru merchandising și vizibilitate în raft.</p>
+            </div>
+          </div>
+          <div class="ptype reveal reveal-delay-2">
+            <div class="ptype-icon">🍻</div>
+            <div>
+              <p class="ptype-title">Parteneriat HoReCa</p>
+              <p class="ptype-desc">Bere craft la halbă sau sticlă pentru restaurantele și pub-urile dumneavoastră. Materiale de branding și suport de vânzare incluse.</p>
+            </div>
+          </div>
+          <div class="ptype reveal reveal-delay-3">
+            <div class="ptype-icon">🚛</div>
+            <div>
+              <p class="ptype-title">Distribuție Regională</p>
+              <p class="ptype-desc">Oportunități de distribuție exclusivă pe anumite zone geografice, cu termeni comerciali avantajoși și stoc garantat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="partner-form">
+          <h3>Trimite-ne o cerere</h3>
+          <p class="form-sub">Completează formularul și te contactăm în 24–48 de ore.</p>
+
+          <div id="contact-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="f-name">Nume *</label>
+                <input type="text" id="f-name" name="name" placeholder="Ion Popescu" required autocomplete="name" />
+              </div>
+              <div class="form-field">
+                <label for="f-company">Companie *</label>
+                <input type="text" id="f-company" name="company" placeholder="SC Exemplu SRL" required autocomplete="organization" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="f-email">Email *</label>
+                <input type="email" id="f-email" name="email" placeholder="ion@companie.ro" required autocomplete="email" />
+              </div>
+              <div class="form-field">
+                <label for="f-phone">Telefon</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="+40 700 000 000" autocomplete="tel" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="f-type">Tip Parteneriat</label>
+              <select id="f-type" name="type">
+                <option value="">Selectează tipul</option>
+                <option value="retail">Retail</option>
+                <option value="horeca">HoReCa</option>
+                <option value="distributie">Distribuție</option>
+                <option value="altele">Altele</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-msg">Mesaj</label>
+              <textarea id="f-msg" name="message" placeholder="Spune-ne câteva detalii despre afacerea ta și cum te-am putea ajuta..."></textarea>
+            </div>
+            <button type="button" class="btn btn-amber form-submit" id="form-submit-btn">Trimite Cererea</button>
+          </div>
+
+          <div class="form-success" id="form-success">
+            <div class="check">✅</div>
+            <h4>Mesaj trimis cu succes!</h4>
+            <p>Te vom contacta în curând la adresa de email furnizată.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CONTACT ═══════════════════════ -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-left reveal">
+        <span class="section-eyebrow">Contactează-ne</span>
+        <div class="divider-ornament" aria-hidden="true">
+          <span style="background:rgba(200,117,26,.4)"></span><i>✦</i><span style="background:rgba(200,117,26,.4)"></span>
+        </div>
+        <h2 id="contact-heading">Suntem la un mesaj distanță</h2>
+        <p>Fie că ai o întrebare despre produse, dorești o colaborare sau vrei să ne vizitezi berăria — suntem bucuroși să te ajutăm.</p>
+
+        <div class="contact-items" style="margin-top:36px;">
+          <div class="ci">
+            <div class="ci-icon">📍</div>
+            <div>
+              <p class="ci-label">Adresă</p>
+              <p class="ci-value">Corbeanca, Ilfov, România</p>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <p class="ci-label">Email</p>
+              <p class="ci-value"><a href="mailto:office@berebucuresti.ro">office@berebucuresti.ro</a></p>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📞</div>
+            <div>
+              <p class="ci-label">Telefon</p>
+              <p class="ci-value"><a href="tel:+40700000000">+40 700 000 000</a></p>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">🕐</div>
+            <div>
+              <p class="ci-label">Program</p>
+              <p class="ci-value">Luni – Vineri: 09:00 – 17:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="map-placeholder">
+          <div class="map-pin">📌</div>
+          <div class="map-location">
+            <p>Corbeanca, Ilfov</p>
+            <span>Berăria Noastră · România</span>
+          </div>
+          <a href="https://www.google.com/maps/search/Corbeanca+Ilfov+Romania" target="_blank" rel="noopener" class="map-open-btn">
+            Deschide în Google Maps ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <span class="fb-logo">Bere București de Cartier</span>
+        <span class="fb-sub">Craft Beer Românesc · Corbeanca, Ilfov</span>
+        <p>Bere craft de calitate premium, inspirată din cartierele Capitalei. Produsă cu pasiune și distribuită în toată România.</p>
+        <div class="social-row">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+          <a href="#" class="social-btn" aria-label="TikTok">TT</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Produse</h4>
+        <ul>
+          <li><a href="#products">Rahova</a></li>
+          <li><a href="#products">Pantelimon</a></li>
+          <li><a href="#products">Dristor</a></li>
+          <li><a href="#products">Drumul Taberei</a></li>
+          <li><a href="#products">Berceni</a></li>
+          <li><a href="#products">Ceaunu' Crăpat</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Companie</h4>
+        <ul>
+          <li><a href="#about">Despre Noi</a></li>
+          <li><a href="#process">Procesul Nostru</a></li>
+          <li><a href="#where">Unde Ne Găsești</a></li>
+          <li><a href="#partner">Parteneriat</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:office@berebucuresti.ro">office@berebucuresti.ro</a></li>
+          <li><a href="tel:+40700000000">+40 700 000 000</a></li>
+          <li><a href="#contact">Corbeanca, Ilfov</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Bere București de Cartier · Toate drepturile rezervate ·
+        <a href="#">Politica de Confidențialitate</a> ·
+        <a href="#">Termeni și Condiții</a>
+      </p>
+      <p class="footer-tagline">„Berea care poartă spiritul Bucureștiului"</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+  /* ─── NAV SCROLL ────────────────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ─── HAMBURGER ─────────────────────────────────────────── */
+  const hamburger   = document.getElementById('hamburger');
+  const navMobile   = document.getElementById('nav-mobile');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    navMobile.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    navMobile.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+
+  /* ─── SCROLL REVEAL ─────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer  = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ─── BUBBLE CANVAS ─────────────────────────────────────── */
+  (function () {
+    const canvas = document.getElementById('bubble-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, bubbles = [];
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+
+    function Bubble() {
+      this.reset = function () {
+        this.x    = Math.random() * W;
+        this.y    = H + Math.random() * 120;
+        this.r    = 1.5 + Math.random() * 4.5;
+        this.vy   = -(0.3 + Math.random() * 0.7);
+        this.vx   = (Math.random() - 0.5) * 0.35;
+        this.a    = 0.08 + Math.random() * 0.25;
+        this.wobble = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = 0.012 + Math.random() * 0.018;
+      };
+      this.reset();
+    }
+
+    for (let i = 0; i < 60; i++) {
+      const b = new Bubble();
+      b.y = Math.random() * H;  // start scattered
+      bubbles.push(b);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      bubbles.forEach(b => {
+        b.wobble += b.wobbleSpeed;
+        b.x += b.vx + Math.sin(b.wobble) * 0.25;
+        b.y += b.vy;
+        if (b.y + b.r < 0) b.reset();
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(212,168,83,${b.a})`;
+        ctx.lineWidth   = .8;
+        ctx.stroke();
+
+        // highlight
+        ctx.beginPath();
+        ctx.arc(b.x - b.r * 0.28, b.y - b.r * 0.28, b.r * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245,236,215,${b.a * 0.6})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* ─── FORM SUBMIT ───────────────────────────────────────── */
+  document.getElementById('form-submit-btn').addEventListener('click', function () {
+    const name    = document.getElementById('f-name').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+
+    if (!name || !company || !email) {
+      alert('Te rugăm să completezi câmpurile obligatorii: Nume, Companie și Email.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Te rugăm să introduci o adresă de email validă.');
+      return;
+    }
+
+    document.getElementById('contact-form').style.display = 'none';
+    const success = document.getElementById('form-success');
+    success.style.display = 'block';
+  });
+
+  /* ─── ACTIVE NAV LINK ───────────────────────────────────── */
+  const sections  = document.querySelectorAll('section[id], div[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navAnchors.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--amber)'
+        : '';
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
